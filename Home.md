@@ -1,47 +1,57 @@
 # Welcome to the NeoTuinity Wiki! 🚀
 
-**NeoTuinity** is a high-performance, next-generation software project designed to [insert brief 1-sentence description of what NeoTuinity does, e.g., optimize server performance and expand core capabilities].
+**NeoTuinity** is a high-performance Minecraft server software fork of [Tuinity](https://github.com/Tuinity/Tuinity) (and [Paper](https://papermc.io)), engineered to maximize TPS, optimize tick loops, and handle high player counts without breaking vanilla mechanics or plugin compatibility.
 
 ---
 
 ## 📚 Quick Navigation
 
-* **[Getting Started](Getting-Started)** – Installation, setup, and basic configuration.
-* **[Features & Architecture](Features)** – Deep dive into how NeoTuinity works under the hood.
-* **[Configuration Guide](Configuration)** – Detailed breakdown of all config files and options.
-* **[API & Developer Docs](Developer-Docs)** – Integrating with NeoTuinity and building extensions.
-* **[FAQ & Troubleshooting](FAQ)** – Solutions to common issues and frequently asked questions.
+* **[Installation & Setup](Installation-and-Setup)** – How to download, install, and migrate your server to NeoTuinity.
+* **[Configuration Guide](Configuration)** – Complete breakdown of `neotuinity.yml`, `tuinity.yml`, and `paper.yml` settings.
+* **[Performance Optimization](Optimization-Guide)** – Recommended startup flags (Aikar's/Generational ZGC) and server tuning tips.
+* **[Building from Source](Building-from-Source)** – Instructions for compiling NeoTuinity and managing patches via Gradle.
+* **[Plugin Developer API](Developer-API)** – Maven/Gradle repository details and custom API hooks.
+* **[FAQ & Troubleshooting](FAQ)** – Common issues, compatibility notes, and migration help.
 
 ---
 
-## ✨ Key Features
+## ✨ Why NeoTuinity?
 
-* ⚡ **Blazing Fast Performance:** Optimized execution paths to minimize overhead and latency.
-* 🔧 **Highly Configurable:** Fine-tune every aspect of the environment to fit your exact needs.
-* 🧩 **Modular Design:** Easily extend functionality without modifying the core codebase.
-* 🛡️ **Stability First:** Built with rigorous testing to ensure reliability in production environments.
+* ⚡ **High Player Count Optimization:** Builds upon Tuinity's async chunk loading, lighting engine improvements, and entity tracking optimizations.
+* 🔄 **Drop-in Replacement:** Full compatibility with existing Bukkit, Spigot, Paper, and Tuinity plugins—just swap your server JAR.
+* 🛠️ **Expanded Configurability:** Fine-grained control over entity activation, tick rates, and server internals via `neotuinity.yml`.
+* 🛡️ **Vanilla Parity:** Focused on raw performance gains without unintended behavioral changes to redstone or game mechanics.
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Quick Start (Server Admins)
 
-1. **Download** the latest release from the [Releases](../../releases) page.
-2. **Install** the required dependencies (see [System Requirements](Getting-Started#requirements)).
-3. **Run** the initialization command:
+1. **Backup** your world files and existing server directory before migrating.
+2. **Download** the latest NeoTuinity Paperclip JAR from the **[Releases](../../releases)** page.
+3. **Replace** your current `paper.jar` or `tuinity.jar` with the downloaded `neotuinity.jar`.
+4. **Start** your server using optimized JVM flags:
    ```bash
-   ./neotunity --init
+   java -Xms4G -Xmx4G -XX:+UseG1GC -jar neotuinity.jar --nogui
    ```
-4. Check out the **[Getting Started](Getting-Started)** guide for your next steps!
+5. Check out the **[Configuration Guide](Configuration)** to fine-tune your new `neotuinity.yml` file!
 
 ---
 
-## 🤝 Contributing & Community
+## 🛠️ Building from Source
 
-We welcome contributions from the community! 
-* Found a bug or have a feature request? Open an **[Issue](../../issues)**.
-* Want to submit code? Read our **[Contributing Guidelines](../../blob/main/CONTRIBUTING.md)** and open a **Pull Request**.
-* Need help or want to chat? Join our **[Discord Server](#)** or visit **[Discussions](../../discussions)**.
+To compile NeoTuinity or contribute patches locally:
+
+```bash
+git clone https://github.com
+cd NeoTuinity
+./gradlew applyPatches
+./gradlew createReobfPaperclipJar # or ./gradlew paperclipJar
+```
 
 ---
 
-*Note: Please ensure you are viewing the documentation for your specific version of NeoTuinity.*
+## 🤝 Contributing & Support
+
+* **Bug Reports & Feature Requests:** Open an **[Issue](../../issues)** with your server version (`/version`) and timings/Spark profile.
+* **Pull Requests:** Check our **[Contributing Guidelines](../../blob/main/CONTRIBUTING.md)** before submitting patches.
+* **Community:** Join our **[Discord Server](#)** for real-time support and discussion.
